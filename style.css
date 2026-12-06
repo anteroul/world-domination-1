@@ -154,6 +154,16 @@ button.link:hover:not(:disabled) { color: var(--text); }
 #hiscores a { color: var(--muted); font-size: 12px; margin-top: auto; }
 #support p { margin: 0; color: var(--muted); font-size: 13px; }
 
+/* Buy Me a Coffee embed: shorter than its 60px default, scaling with the window. */
+#support .bmc-btn {
+  height: clamp(38px, 4vw, 50px);
+  min-width: 0;
+  padding: 0 clamp(12px, 1.4vw, 20px);
+  font-size: clamp(20px, 2vw, 26px) !important;
+  border-radius: 10px;
+}
+#support .bmc-btn svg { height: clamp(22px, 2.2vw, 28px) !important; }
+
 a.button {
   display: block;
   text-align: center;

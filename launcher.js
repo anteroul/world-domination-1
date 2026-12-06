@@ -12,6 +12,9 @@
   const WORKER = "https://world-domination.antero-lindell.workers.dev/";
   const HISCORE_HOST = location.hostname.endsWith(".github.io") ? WORKER : location.origin + "/"; // trailing slash matters
   window.WD1_HISCORE_HOST = HISCORE_HOST; // read by profile.js
+  // The in-game Entertainmail logo does getURL("http://www.entertainmail.net",
+  // "_blank"); send it to the site as it was in the game's era.
+  const ENTERTAINMAIL_ARCHIVE = "https://web.archive.org/web/20031229192436/http://www.entertainmail.net/";
   const BASE_W = 700;
   const BASE_H = 450;
 
@@ -57,7 +60,7 @@
   if (LOCAL) {
     const nativeOpen = window.open;
     window.open = function (url, target, features) {
-      const ok = String(url).indexOf(HISCORE_HOST) === 0;
+      const ok = String(url).indexOf(HISCORE_HOST) === 0 || url === ENTERTAINMAIL_ARCHIVE;
       const line = (ok ? "getURL rewritten OK → " : "getURL NOT rewritten → ") + url;
       (ok ? console.info : console.warn)("[wd1] " + line + " (target " + target + ")");
       status.textContent = line;
@@ -146,7 +149,9 @@
       // current tab — which Ruffle only permits with script access enabled.
       allowScriptAccess: true,
       logLevel: LOCAL ? "info" : "error", // shows Ruffle's "URL rewrite rule triggered" in the console
+      // Ruffle uses the first matching rule, so the bare-domain one must come first.
       urlRewriteRules: [
+        [/^https?:\/\/(www\.)?entertainmail\.net\/?$/, ENTERTAINMAIL_ARCHIVE],
         [/^https?:\/\/(www\.)?entertainmail\.net\//, HISCORE_HOST],
       ],
     }).catch(function (err) {

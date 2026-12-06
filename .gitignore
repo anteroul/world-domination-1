@@ -3,3 +3,6 @@ result
 result-*
 node_modules/
 .wrangler/
+*.sqlite-shm
+*.sqlite-wal
+data/scores.sqlite
