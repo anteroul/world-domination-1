@@ -20,7 +20,10 @@ const DB_PATH = path.resolve(process.env.WD1_DB || path.join(__dirname, "data", 
 const TRUST_PROXY = process.env.TRUST_PROXY === "1";
 
 const GAME_UID = "ucXgOurh0w5JzvHK";       // the uid baked into the SWF's getURL
-const MAX_SCORE = Number(process.env.WD1_MAX_SCORE || 10_000_000);
+// The game's score is round((cities * 1.275e9 + perfect kills * 3.5e7 +
+// population * 1e7 + deaths * 1e6) / turns), so real scores run into the
+// billions. The cap only rejects absurd values.
+const MAX_SCORE = Number(process.env.WD1_MAX_SCORE || 100_000_000_000);
 const NAME_MAX = 20;                        // in characters (code points)
 const SUBMIT_COOLDOWN_MS = 30_000;          // one submission per IP per 30 s
 const BOARD_SIZE = 100;
@@ -68,7 +71,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 
 // _level0.points is an AS2 Number; accept "123" or "123.0", floor it, cap it.
 function parseScore(v) {
-  if (typeof v !== "string" || !/^\d{1,10}(\.\d+)?$/.test(v)) return null;
+  if (typeof v !== "string" || !/^\d{1,15}(\.\d+)?$/.test(v)) return null;
   const n = Math.floor(Number(v));
   return Number.isSafeInteger(n) && n <= MAX_SCORE ? n : null;
 }
