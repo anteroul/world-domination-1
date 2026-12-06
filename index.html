@@ -12,16 +12,6 @@
   <header>
     <h1>World <span>Domination</span></h1>
     <p>Classic turn-based strategy, 2003 &middot; Youdagames NL</p>
-    <div id="player-card">
-      <button id="player-flag" class="flag" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Country: unknown. Change country">&#127760;</button>
-      <div id="country-menu" class="country-menu" hidden>
-        <input id="country-search" type="search" placeholder="Search countries" autocomplete="off" spellcheck="false"
-               role="combobox" aria-label="Search countries" aria-expanded="true" aria-controls="country-list" aria-autocomplete="list">
-        <ul id="country-list" role="listbox" aria-label="Countries"></ul>
-      </div>
-      <span id="player-name" class="player-name" title="Your player name">&hellip;</span>
-      <button id="btn-rename" class="link" type="button">Change</button>
-    </div>
   </header>
 
   <main>
@@ -63,15 +53,24 @@
         <button id="fs-exit" title="Exit fullscreen (Esc)">Exit fullscreen</button>
       </div>
 
-      <aside id="hiscores" aria-labelledby="hiscores-title">
-        <div class="widget-head">
-          <h2 id="hiscores-title">Hiscores</h2>
-          <button id="btn-hiscores-refresh" class="link" type="button" title="Refresh">Refresh</button>
-        </div>
-        <ol id="hiscores-list" class="board"></ol>
-        <p id="hiscores-msg" class="muted">Loading&hellip;</p>
-        <a id="hiscores-more" href="highscores">Full leaderboard</a>
-      </aside>
+      <div class="sidebar">
+        <aside id="hiscores" aria-labelledby="hiscores-title">
+          <div class="widget-head">
+            <h2 id="hiscores-title">Hiscores</h2>
+            <button id="btn-hiscores-refresh" class="link" type="button" title="Refresh">Refresh</button>
+          </div>
+          <ol id="hiscores-list" class="board"></ol>
+          <p id="hiscores-msg" class="muted">Loading&hellip;</p>
+          <a id="hiscores-more" href="highscores">Full leaderboard</a>
+        </aside>
+
+        <aside id="support" aria-labelledby="support-title">
+          <h2 id="support-title">Support</h2>
+          <p>Enjoying the game? Why not buy me a coffee?</p>
+          <!-- <a class="button primary" href="https://buymeacoffee.com/anteroul" target="_blank" rel="noopener">&#9749; Buy me a coffee</a> -->
+          <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="anteroul" data-color="#FFDD00" data-emoji=""  data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff" ></script>
+        </aside>
+      </div>
     </div>
 
     <div id="status">Not running</div>
