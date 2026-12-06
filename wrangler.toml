@@ -1,0 +1,19 @@
+name = "world-domination"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+# The site built by `npm run build`. Paths listed in run_worker_first go to
+# worker.js; everything else is served straight from dist/.
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = ["/popup_highscore.phtml", "/submit-score", "/highscores", "/eshop/*", "/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "wd1-scores"
+database_id = "db076b28-3a1d-4443-8431-3213ee74b282"
+migrations_dir = "migrations"
+
+[observability]
+enabled = true

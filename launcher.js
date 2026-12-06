@@ -4,11 +4,13 @@
   // The SWF still links to the long-gone entertainmail.net hiscore service:
   //   submit:  /popup_highscore.phtml?uid=...&score=...
   //   view:    /eshop/worlddomination/highscores.php
-  // Ruffle rewrites those requests to our own backend. Locally that is the
-  // same origin as this page (server.js serves both); on GitHub Pages it is
-  // the separately hosted hiscore service.
+  // Ruffle rewrites those requests to our own backend, which is the same
+  // origin as this page when server.js (locally) or the Cloudflare Worker
+  // serves it. GitHub Pages only hosts static files, so there the hiscores
+  // come from the Worker.
   const LOCAL = location.hostname === "localhost" || location.hostname === "127.0.0.1";
-  const HISCORE_HOST = LOCAL ? location.origin + "/" : "https://scores.yourdomain/"; // trailing slash matters
+  const WORKER = "https://world-domination.antero-lindell.workers.dev/";
+  const HISCORE_HOST = location.hostname.endsWith(".github.io") ? WORKER : location.origin + "/"; // trailing slash matters
   window.WD1_HISCORE_HOST = HISCORE_HOST; // read by profile.js
   const BASE_W = 700;
   const BASE_H = 450;

@@ -4,6 +4,9 @@
 // Usage: node server.js [port]
 // Env:   PORT, HOST, WD1_ROOT (static dir), WD1_DB (sqlite file),
 //        WD1_MAX_SCORE (plausibility cap), TRUST_PROXY=1 (behind nginx/Caddy)
+//
+// worker.js is the Cloudflare version (Worker + D1) of this server. It has
+// the same routes, validation and pages; keep the two in sync.
 
 const http = require("http");
 const fs = require("fs");
@@ -39,6 +42,7 @@ const TYPES = {
 
 fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
 const db = new DatabaseSync(DB_PATH);
+// The D1 schema is in migrations/0001_init.sql.
 db.exec(`
   PRAGMA journal_mode = WAL;
   CREATE TABLE IF NOT EXISTS scores (
@@ -86,6 +90,7 @@ function clientIp(req) {
   return req.socket.remoteAddress || "unknown";
 }
 
+// The Worker keeps this cooldown in a D1 table instead (no shared memory there).
 const lastSubmit = new Map();
 setInterval(() => {
   const cutoff = Date.now() - SUBMIT_COOLDOWN_MS;

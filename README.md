@@ -20,3 +20,20 @@ Then open <http://localhost:8080>. Use **Play in fullscreen** (or the **Fullscre
 
 ## 🌐 GitHub Pages
 `npm run build` copies the site into `dist/`. Pushing to `main` runs `.github/workflows/pages.yml`, which builds and deploys it. One-time setup: in the repository's **Settings → Pages**, set **Source** to **GitHub Actions**.
+
+## ☁️ Cloudflare (site + hiscores)
+`worker.js` is a Cloudflare Worker that serves the site from `dist/` and the hiscores from a D1 database. It's the Cloudflare version of `server.js`, which stays for local development. Run the commands below inside `nix develop` (for Node.js), after `npm install`.
+
+First deployment:
+
+```sh
+npx wrangler login
+npx wrangler d1 create wd1-scores     # put the printed database_id into wrangler.toml
+npm run db:migrate:remote
+npm run deploy                        # builds dist/ and deploys the Worker
+```
+
+The Worker then serves the whole game at `https://world-domination.<your-subdomain>.workers.dev`. On GitHub Pages, `launcher.js` sends the hiscores to that Worker, so both sites share one leaderboard.
+
+To try the Worker locally: `npm run db:migrate:local`, then `npm run dev:worker`. On NixOS, wrangler's bundled `workerd` binary has to be patched with `patchelf` first, and `MINIFLARE_WORKERD_PATH` set to the patched copy.
+
